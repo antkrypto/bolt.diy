@@ -44,6 +44,12 @@ export async function loader({
     };
   };
 }): Promise<Response> {
+  console.log('OpenAILike environment check', {
+    hasBaseUrl: Boolean(context.cloudflare?.env?.OPENAI_LIKE_API_BASE_URL),
+    hasApiKey: Boolean(context.cloudflare?.env?.OPENAI_LIKE_API_KEY),
+    hasModelFallback: Boolean(context.cloudflare?.env?.OPENAI_LIKE_API_MODELS),
+  });
+
   const llmManager = LLMManager.getInstance(context.cloudflare?.env);
 
   // Get client side maintained API keys and provider settings from cookies
